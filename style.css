@@ -116,6 +116,25 @@ body.natal-preloader-active .natal-music-toggle {
   display: none;
 }
 
+/* ============ NEVE CONTÍNUA DE NATAL ============ */
+#natalSnow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 800;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+body.natal-preloader-active #natalSnow {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  #natalSnow { display: none; }
+}
+
 /* ============ ENTRADA DO HERO ============ */
 .hero-in {
   opacity: 0;
