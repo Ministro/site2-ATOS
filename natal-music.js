@@ -21,6 +21,7 @@
     const text = on ? 'Pausar música'
       : failed ? 'Tentar música'
       : started ? 'Retomar música' : 'Ativar música';
+    toggle.hidden = !started;
     toggle.dataset.playing = on ? 'true' : 'false';
     label.textContent = text;
     toggle.setAttribute('aria-label', text);
@@ -30,20 +31,30 @@
   function removeGestureListeners() {
     if (!waitingForGesture) return;
     waitingForGesture = false;
+    document.removeEventListener('pointerdown', onGesture, true);
+    document.removeEventListener('pointerup', onGesture, true);
+    document.removeEventListener('touchend', onGesture, true);
     document.removeEventListener('click', onGesture, true);
     document.removeEventListener('keydown', onGesture, true);
   }
 
   function onGesture(event) {
     if (!event.isTrusted || userPaused || toggle.contains(event.target)) return;
-    if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
-    // Alguns navegadores exigem uma interação real antes de tocar com som.
+    if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
+    if (event.type === 'pointerdown' && event.pointerType !== 'mouse') return;
+    if (event.type === 'pointerup' && event.pointerType === 'mouse') return;
+    if (!audio.paused) return;
+    // Usa apenas uma interação real do visitante, sem tela de confirmação.
+    // No celular, pointerup/touchend permitem tentar antes do evento click.
     tryPlay();
   }
 
   function waitForGesture() {
     if (waitingForGesture || userPaused) return;
     waitingForGesture = true;
+    document.addEventListener('pointerdown', onGesture, true);
+    document.addEventListener('pointerup', onGesture, true);
+    document.addEventListener('touchend', onGesture, true);
     document.addEventListener('click', onGesture, true);
     document.addEventListener('keydown', onGesture, true);
   }
@@ -112,11 +123,11 @@
     tryPlay();
   });
 
-  toggle.hidden = false;
   syncButton();
 
   // A tentativa automática ocorre antes de o script da animação de Natal iniciar.
   // Se o navegador recusar, a primeira interação do usuário pode liberar o áudio.
   audio.autoplay = true;
+  waitForGesture();
   tryPlay();
 })();

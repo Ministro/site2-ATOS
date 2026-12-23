@@ -65,8 +65,10 @@ body.natal-preloader-active {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 9px 13px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 24px;
   background: #181827;
@@ -89,8 +91,18 @@ body.natal-preloader-active .natal-music-toggle {
   outline: 2px solid #e7cba1;
   outline-offset: 4px;
 }
+#natalMusicLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .natal-music-icon {
-  width: 19px;
+  width: 21px;
   height: 19px;
   flex: 0 0 auto;
 }
