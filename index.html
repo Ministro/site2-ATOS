@@ -73,16 +73,19 @@
     </script>
   </head>
   <body id="topo">
-    <div class="preloader" id="preloader">
-      <div class="preloader-logo-wrap">
-        <div class="preloader-logo-glow"></div>
-        <div class="preloader-logo-base"></div>
-        <div class="preloader-logo-mask">
-          <div class="preloader-logo-gradient"></div>
-        </div>
-      </div>
-      <div class="preloader-progress" id="preloaderProgress"></div>
+    <!-- Abertura natalina: o carregamento do site continua ao fundo. -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <canvas
+        id="natalPreloaderCanvas"
+        class="natal-preloader-canvas"
+        role="img"
+        aria-label="Árvore de Natal dourada com estrelas e a mensagem Feliz Natal"
+      ></canvas>
+      <button type="button" id="natalPreloaderSkip" class="natal-preloader-skip">
+        Pular animação
+      </button>
     </div>
+    <script src="natal-preloader.js"></script>
 
     <header id="header">
       <nav class="wrap">

@@ -1,143 +1,57 @@
-/* ============ PRELOADER ============ */
+/* ============ PRELOADER DE NATAL ============ */
 .preloader {
   position: fixed;
   inset: 0;
   z-index: 3000;
-  background: var(--bg-deep);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  background: #0f0f1d;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.preloader.active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
 }
 .preloader.hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
 }
-.preloader-logo {
-  height: 56px;
-  opacity: 0;
-  animation: preloaderLogoIn 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) forwards,
-    preloaderPulse 1.6s ease-in-out infinite 1.1s;
-}
-
-/* ============ PRELOADER: LOGO VAZADA COM CONTORNO BRILHANTE ============ */
-.preloader-logo-wrap {
-  position: relative;
-  width: 190px;
-  height: 190px;
-  opacity: 0;
-  animation: preloaderLogoIn 1s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
-}
-.preloader-logo-glow {
-  position: absolute;
-  inset: -26px;
-  -webkit-mask-image: url("https://i.supaimg.com/770984fb-f838-4d3c-9aa6-54f2368b85fe/763ac140-254d-495c-baf7-ba4725c67427.png");
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
-  mask-image: url("https://i.supaimg.com/770984fb-f838-4d3c-9aa6-54f2368b85fe/763ac140-254d-495c-baf7-ba4725c67427.png");
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-  background: var(--accent-orange);
-  filter: blur(20px);
-  opacity: 0.4;
-  animation: preloaderGlowPulse 1.8s ease-in-out infinite;
-}
-.preloader-logo-base {
-  position: absolute;
-  inset: 0;
-  -webkit-mask-image: url("https://i.supaimg.com/770984fb-f838-4d3c-9aa6-54f2368b85fe/763ac140-254d-495c-baf7-ba4725c67427.png");
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
-  mask-image: url("");
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-  background: rgba(255, 217, 61, 0.32);
-}
-.preloader-logo-mask {
-  position: absolute;
-  inset: 0;
+body.natal-preloader-active {
   overflow: hidden;
-  -webkit-mask-image: url("https://i.supaimg.com/770984fb-f838-4d3c-9aa6-54f2368b85fe/763ac140-254d-495c-baf7-ba4725c67427.png");
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
-  mask-image: url("https://i.supaimg.com/770984fb-f838-4d3c-9aa6-54f2368b85fe/763ac140-254d-495c-baf7-ba4725c67427.png");
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
 }
-.preloader-logo-gradient {
+.natal-preloader-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.natal-preloader-skip {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 260%;
-  height: 260%;
-  margin-top: -130%;
-  margin-left: -130%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 250deg,
-    var(--accent-magenta) 278deg,
-    #fffbe0 300deg,
-    var(--accent-orange) 322deg,
-    transparent 355deg,
-    transparent 360deg
-  );
-  animation: preloaderSpin 2.2s linear infinite;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  background: #181827;
+  color: #d5c6b5;
+  font: 400 12px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0.8;
 }
-@keyframes preloaderSpin {
-  to {
-    transform: rotate(360deg);
-  }
+.natal-preloader-skip:hover,
+.natal-preloader-skip:focus-visible {
+  opacity: 1;
 }
-@keyframes preloaderGlowPulse {
-  0%,
-  100% {
-    opacity: 0.28;
-  }
-  50% {
-    opacity: 0.65;
-  }
+.natal-preloader-skip:focus-visible {
+  outline: 2px solid #e7cba1;
+  outline-offset: 4px;
 }
-.preloader-progress {
-  position: absolute;
-  bottom: 60px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: var(--text-muted);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  display: none;
-}
-@keyframes preloaderLogoIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.75);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-@keyframes preloaderPulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
+@media (prefers-reduced-motion: reduce) {
+  .preloader.hidden {
+    transition: none;
   }
 }
 

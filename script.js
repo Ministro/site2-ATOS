@@ -143,28 +143,6 @@ function trocarPlanoTab(target, btn) {
     target === "rural" ? "grid" : "none";
 }
 
-// ===== PRELOADER (espera os primeiros frames carregarem) =====
-const preloaderProgressEl = document.getElementById("preloaderProgress");
-let framesReadyForPreloader = false;
-let pageLoaded = false;
-
-function tryHidePreloader() {
-  const preloader = document.getElementById("preloader");
-  if (!preloader) return;
-  if (pageLoaded && framesReadyForPreloader) {
-    preloader.classList.add("hidden");
-  }
-}
-window.addEventListener("load", () => {
-  pageLoaded = true;
-  setTimeout(tryHidePreloader, 400); // segura um mínimo pra animação da logo aparecer
-});
-// trava de segurança: nunca deixa o preloader preso pra sempre
-setTimeout(() => {
-  framesReadyForPreloader = true;
-  tryHidePreloader();
-}, 6000);
-
 // ===== SEQUÊNCIA DE IMAGENS CONTROLADA PELO SCROLL + CARDS SUBINDO POR CIMA =====
 // Os frames ficam em assets/frames/scroll-video_000001.webp até scroll-video_0000XX.webp
 // >>> AJUSTE ESSE NÚMERO para a quantidade real de frames que você gerar <<<
@@ -182,13 +160,6 @@ setTimeout(() => {
 
   const images = new Array(FRAME_COUNT).fill(null);
   const requested = new Array(FRAME_COUNT).fill(false);
-  let loadedCount = 0;
-
-  function updateProgressText() {
-    if (!preloaderProgressEl) return;
-    const pct = Math.round((loadedCount / FRAME_COUNT) * 100);
-    preloaderProgressEl.textContent = `Carregando... ${pct}%`;
-  }
 
   // carrega só o frame pedido (uma vez), em vez de todos de uma vez
   function ensureLoaded(index) {
@@ -198,12 +169,10 @@ setTimeout(() => {
     const img = new Image();
     img.onload = img.onerror = () => {
       images[idx] = img;
-      loadedCount++;
-      updateProgressText();
       if (index === 1) {
+        // A animação de Natal decide quando liberar a página.
+        window.dispatchEvent(new Event("atos:frames-ready"));
         draw(1);
-        framesReadyForPreloader = true;
-        tryHidePreloader();
       }
     };
     img.src = FRAME_PATH(index);
@@ -230,7 +199,6 @@ setTimeout(() => {
   ensureLoaded(1); // primeiro frame carrega imediatamente (aparece rápido)
   prefetchAround(1);
   setTimeout(backgroundFill, 1200); // resto carrega devagar, sem competir com o carregamento inicial
-  updateProgressText();
 
   let lastDrawnIndex = 1;
   function draw(index) {
