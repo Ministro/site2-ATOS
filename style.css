@@ -55,6 +55,55 @@ body.natal-preloader-active {
   }
 }
 
+/* ============ CONTROLE DA MÚSICA DE NATAL ============ */
+.natal-music-toggle {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: max(18px, env(safe-area-inset-left));
+  z-index: 901;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+  background: #181827;
+  color: #e3c8a3;
+  font: 500 12px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.24);
+}
+.natal-music-toggle[hidden] {
+  display: none;
+}
+body.natal-preloader-active .natal-music-toggle {
+  z-index: 3100;
+  box-shadow: none;
+}
+.natal-music-toggle:hover {
+  background: #24243b;
+}
+.natal-music-toggle:focus-visible {
+  outline: 2px solid #e7cba1;
+  outline-offset: 4px;
+}
+.natal-music-icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+}
+.natal-music-waves {
+  display: none;
+}
+.natal-music-toggle[data-playing="true"] .natal-music-waves {
+  display: inline;
+}
+.natal-music-toggle[data-playing="true"] .natal-music-muted {
+  display: none;
+}
+
 /* ============ ENTRADA DO HERO ============ */
 .hero-in {
   opacity: 0;

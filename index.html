@@ -85,6 +85,22 @@
         Pular animação
       </button>
     </div>
+    <!-- Trilha de Natal: continua tocando durante a navegação nesta página. -->
+    <audio id="natalMusic" src="assets/audio/rockin-around-christmas-tree.mp3" preload="auto" loop></audio>
+    <button type="button" id="natalMusicToggle" class="natal-music-toggle" aria-label="Ativar música" hidden>
+      <svg class="natal-music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+        <g class="natal-music-waves">
+          <path d="M15 9c2 2 2 4 0 6m3-9c3.5 3.5 3.5 8.5 0 12"/>
+        </g>
+        <g class="natal-music-muted">
+          <path d="m16 9 5 6m0-6-5 6"/>
+        </g>
+      </svg>
+      <span id="natalMusicLabel">Ativar música</span>
+    </button>
+    <script src="natal-music.js"></script>
     <script src="natal-preloader.js"></script>
 
     <header id="header">
