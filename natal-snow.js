@@ -21,14 +21,14 @@
   function makeFlake(initial) {
     // Três profundidades: pontinhos distantes, neve média e alguns flocos maiores.
     const depth = Math.random();
-    const radius = depth < 0.48 ? random(0.6, 1.15)
-      : depth < 0.87 ? random(1.05, 2.05) : random(2.0, 3.15);
+    const radius = depth < 0.48 ? random(0.7, 1.3)
+      : depth < 0.87 ? random(1.2, 2.35) : random(2.25, 3.55);
     return {
       x: random(-12, width + 12),
       y: initial ? random(-12, height + 12) : random(-30, -4),
       radius,
       speed: random(19, 35) + radius * 9,
-      opacity: depth < 0.48 ? random(0.28, 0.50) : random(0.48, 0.85),
+      opacity: depth < 0.48 ? random(0.34, 0.55) : random(0.53, 0.87),
       phase: random(0, TAU),
       frequency: random(0.28, 0.85),
       drift: random(-9, 11),
@@ -52,7 +52,7 @@
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = clamp(Math.round(width * height / 12000), 30, 110);
+    const count = clamp(Math.round(width * height / 9500), 40, 140);
     if (oldWidth && oldHeight) {
       for (const flake of flakes) {
         flake.x *= width / oldWidth;
@@ -64,9 +64,8 @@
   }
 
   function canAnimate() {
-    return !reducedMotion.matches
-      && !document.hidden
-      && !document.body.classList.contains('natal-preloader-active');
+    // O mesmo loop funciona na abertura e no restante do site.
+    return !reducedMotion.matches && !document.hidden;
   }
 
   function stop() {
@@ -149,11 +148,6 @@
     reducedMotion.addEventListener('change', sync);
   } else if (typeof reducedMotion.addListener === 'function') {
     reducedMotion.addListener(sync);
-  }
-  // A neve aparece quando o preloader natalino termina, sem competir com a árvore.
-  if (typeof MutationObserver === 'function') {
-    const observer = new MutationObserver(sync);
-    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
   resize();
   sync();

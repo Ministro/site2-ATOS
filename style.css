@@ -127,9 +127,12 @@ body.natal-preloader-active .natal-music-toggle {
   pointer-events: none;
   user-select: none;
   overflow: hidden;
+  /* Mantém a neve à frente da abertura até terminar o fade de 0,6s. */
+  transition: z-index 0s linear 0.6s;
 }
 body.natal-preloader-active #natalSnow {
-  visibility: hidden;
+  z-index: 3050;
+  transition-delay: 0s;
 }
 @media (prefers-reduced-motion: reduce) {
   #natalSnow { display: none; }
